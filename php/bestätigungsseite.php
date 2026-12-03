@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISHCOVERY | Bestätigung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <header class="site-header">
+            <nav class="navbar" aria-label="Hauptnavigation">
+                <a href="../index.php" class="logo">
+                    <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
+                    <span class="logo-placeholder">LOGO</span>
+                    <!-- <img src="../media/logo.png" alt="DISHCOVERY: cook your way around the world"> -->
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="../index.php">Home</a></li>
+                    <li><a href="laender-uebersicht.php">Länder</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="warenkorb.php" class="cart" aria-label="Warenkorb">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="9" cy="20" r="1.5" />
+                            <circle cx="18" cy="20" r="1.5" />
+                            <path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.1L22 7H6" />
+                        </svg>
+                        <span class="cart-badge">0</span>
+                    </a>
+                    <a href="bestellformular.php" class="btn">Jetzt bestellen</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="content">
+            <!-- Inhalt hier einfügen -->
+        </main>
+
+    </div>
+
+</body>
+
+</html>

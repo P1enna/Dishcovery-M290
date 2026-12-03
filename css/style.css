@@ -1,0 +1,595 @@
+:root {
+  --dark-green: #36411f;
+  --light-green: #7d9a4e;
+  --grey-bg: #eeeee9;
+  --grey-text: #6b6f63;
+  --white: #ffffff;
+  --text: #36411f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background: var(--white);
+  color: var(--text);
+}
+
+/* Weisse Fläche über den ganzen Bildschirm, ohne Rand */
+.page {
+  min-height: 100vh;
+  background: var(--white);
+}
+
+/* ---------- Navigation ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 24px 48px;
+}
+
+.logo img {
+  height: 36px;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  margin: 0 auto;
+}
+
+.nav-links a {
+  font-family: "Lora", serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--light-green);
+}
+
+.nav-links a.active {
+  border-bottom-color: var(--light-green);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.cart {
+  position: relative;
+  display: flex;
+  color: var(--text);
+}
+
+.cart:hover,
+.cart.active {
+  color: var(--light-green);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--light-green);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 600;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--light-green);
+  color: var(--white);
+  font-family: "Lora", serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 8px 22px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--dark-green);
+}
+
+/* .btn auch für <button> nutzbar */
+button.btn {
+  border: none;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--light-green);
+  box-shadow: inset 0 0 0 2px var(--light-green);
+}
+
+.btn-outline:hover {
+  background: var(--light-green);
+  color: var(--white);
+}
+
+/* ---------- Inhalt ---------- */
+.content {
+  padding: 32px 48px 64px;
+}
+
+/* ---------- Startbereich ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  min-height: 480px;
+}
+
+.hero h1 {
+  font-family: "Lora", serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.hero-title {
+  display: block;
+  color: var(--light-green);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero-subtitle {
+  display: block;
+  color: var(--dark-green);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+}
+
+.hero-line {
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--light-green);
+  margin: 24px 0;
+}
+
+.hero-text p {
+  color: var(--grey-text);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 380px;
+  margin-bottom: 28px;
+}
+
+.hero-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 12px solid var(--white);
+  box-shadow: 0 25px 50px rgba(54, 65, 31, 0.25);
+}
+
+/* PLATZHALTER für fehlende Bilder: löschen, wenn alle Bilder da sind */
+.img-placeholder {
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff0000;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 36px;
+  background: #ff0000;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.dish-placeholder {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #ff0000;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dialog-img-placeholder {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #ff0000;
+  color: #ffffff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* PLATZHALTER für fehlende Texte: löschen, wenn alle Texte da sind */
+.ph-text {
+  color: #ff0000;
+  font-style: italic;
+}
+
+.flag-placeholder {
+  flex-shrink: 0;
+  width: 36px;
+  height: 24px;
+  background: #0050ff;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dish:hover .dish-placeholder,
+.dish:focus-visible .dish-placeholder {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(54, 65, 31, 0.25);
+}
+
+.hero-card {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--white);
+  padding: 16px 24px;
+  border-left: 4px solid var(--light-green);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hero-card-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--light-green);
+}
+
+.hero-card strong {
+  font-family: "Lora", serif;
+  font-weight: 500;
+  color: var(--dark-green);
+}
+
+.hero-card-country {
+  font-size: 0.8rem;
+  color: var(--grey-text);
+}
+
+/* ---------- Länderübersicht ---------- */
+.page-title {
+  font-family: "Lora", serif;
+  font-weight: 400;
+  color: var(--light-green);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.search label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.search input {
+  width: min(420px, 100%);
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  border: 2px solid var(--grey-bg);
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search input:focus {
+  border-color: var(--light-green);
+}
+
+.no-results {
+  color: var(--grey-text);
+  font-size: 0.9rem;
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.country-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Lora", serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  color: var(--dark-green);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--light-green);
+}
+
+.flag {
+  width: 36px;
+  height: 24px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.dish-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dish {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dish img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dish:hover img,
+.dish:focus-visible img {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(54, 65, 31, 0.25);
+}
+
+.dish-name {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.dish:hover .dish-name {
+  color: var(--light-green);
+}
+
+/* ---------- Pop-up ---------- */
+.dish-dialog {
+  width: min(860px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+.dish-dialog::backdrop {
+  background: rgba(54, 65, 31, 0.6);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  color: var(--light-green);
+}
+
+.dialog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 40px;
+}
+
+.dialog-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+
+.dialog-country {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--light-green);
+}
+
+.dialog-title {
+  font-family: "Lora", serif;
+  font-weight: 400;
+  font-size: 1.8rem;
+  color: var(--dark-green);
+  line-height: 1.2;
+}
+
+.dialog-info .hero-line {
+  margin: 16px 0;
+}
+
+.dialog-info h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 16px 0 6px;
+}
+
+.dialog-info p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  background: var(--grey-bg);
+}
+
+.dialog-meta {
+  margin-top: 16px;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modify-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--grey-bg);
+  font-size: 0.85rem;
+}
+
+.modify-panel[hidden] {
+  display: none;
+}
+
+.modify-panel select,
+.modify-panel textarea {
+  font: inherit;
+  padding: 8px;
+  border: 1px solid #cfcfc6;
+  background: var(--white);
+  color: var(--text);
+}
+
+/* ---------- Kleine Bildschirme ---------- */
+@media (max-width: 800px) {
+  .dialog-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 48px 20px 24px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .content {
+    padding: 24px 16px 48px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .country-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-line {
+    margin: 24px auto;
+  }
+
+  .hero-text p {
+    margin: 0 auto 28px;
+  }
+
+  .hero-image {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-card {
+    position: static;
+    margin-top: 16px;
+    text-align: left;
+  }
+}
