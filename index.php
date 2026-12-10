@@ -1,3 +1,7 @@
+<?php
+// Session für den Warenkorb (Anzahl im Warenkorb-Symbol)
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="de">
 
@@ -36,10 +40,8 @@
                             <circle cx="18" cy="20" r="1.5" />
                             <path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.1L22 7H6" />
                         </svg>
-                        <span class="cart-badge">0</span>
-                    </a>
-                    <a href="php/bestellformular.php" class="btn">Jetzt bestellen</a>
-                </div>
+                        <span class="cart-badge"><?= count($_SESSION['warenkorb'] ?? []) ?></span>
+                    </a>                </div>
             </nav>
         </header>
 

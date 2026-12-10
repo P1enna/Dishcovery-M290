@@ -1,3 +1,24 @@
+<?php
+session_start();
+
+// Bestellung abschliessen: Warenkorb als Bestellung merken und leeren
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+    && ($_POST['aktion'] ?? '') === 'bestellen'
+    && !empty($_SESSION['warenkorb'])
+) {
+    $_SESSION['bestellung'] = $_SESSION['warenkorb'];
+    $_SESSION['warenkorb'] = [];
+
+    // TODO: Bestellung in der Datenbank speichern
+
+    // Seite neu laden, damit beim Aktualisieren nicht nochmals bestellt wird
+    header('Location: ' . rawurlencode('bestätigungsseite.php'));
+    exit;
+}
+
+$bestellung = $_SESSION['bestellung'] ?? [];
+?>
 <!DOCTYPE html>
 <html lang="de">
 
@@ -36,15 +57,61 @@
                             <circle cx="18" cy="20" r="1.5" />
                             <path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.1L22 7H6" />
                         </svg>
-                        <span class="cart-badge">0</span>
+                        <span class="cart-badge"><?= count($_SESSION['warenkorb'] ?? []) ?></span>
                     </a>
-                    <a href="bestellformular.php" class="btn">Jetzt bestellen</a>
                 </div>
             </nav>
         </header>
 
         <main class="content">
-            <!-- Inhalt hier einfügen -->
+
+            <?php if (empty($bestellung)): ?>
+
+                <h1 class="page-title">Keine Bestellung</h1>
+                <span class="hero-line" aria-hidden="true"></span>
+                <p class="cart-empty">Du hast noch nichts bestellt.</p>
+                <a href="laender-uebersicht.php" class="btn">Länder entdecken</a>
+
+            <?php else: ?>
+
+                <h1 class="page-title">Vielen Dank für deine Bestellung!</h1>
+                <span class="hero-line" aria-hidden="true"></span>
+
+                <p class="order-text ph-text">[Platzhalter: Dankestext, z. B. wann die Zutaten geliefert werden]</p>
+
+                <p class="order-meta">
+                    Bestellnummer: <span class="ph-text">[Platzhalter: Bestellnummer]</span><br>
+                    Lieferdatum: <span class="ph-text">[Platzhalter: Lieferdatum]</span>
+                </p>
+
+                <h2 class="order-heading">Deine Bestellung</h2>
+
+                <ul class="cart-list">
+                    <?php foreach ($bestellung as $artikel): ?>
+                        <li class="cart-item">
+                            <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
+                            <span class="cart-img-placeholder">BILD</span>
+                            <!-- <img class="cart-img" src="../media/dishes/<?= htmlspecialchars($artikel['bild']) ?>" alt=""> -->
+
+                            <div class="cart-info">
+                                <span class="dialog-country"><?= htmlspecialchars($artikel['land']) ?></span>
+                                <strong class="cart-dish"><?= htmlspecialchars($artikel['gericht']) ?></strong>
+                                <span><?= $artikel['personen'] ?> Personen</span>
+                                <?php if ($artikel['wuensche'] !== ''): ?>
+                                    <span class="cart-notes">Wünsche: <?= htmlspecialchars($artikel['wuensche']) ?></span>
+                                <?php endif; ?>
+                                <span>Preis: <span class="ph-text">[Platzhalter: Preis]</span></span>
+                            </div>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+
+                <p class="cart-total">Total: <span class="ph-text">[Platzhalter: Total]</span></p>
+
+                <a href="../index.php" class="btn">Zurück zur Startseite</a>
+
+            <?php endif; ?>
+
         </main>
 
     </div>

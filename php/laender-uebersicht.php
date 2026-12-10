@@ -1,4 +1,7 @@
 <?php
+// Session für den Warenkorb (Anzahl im Warenkorb-Symbol)
+session_start();
+
 // Alle Länder mit ihren Gerichten: [Name des Gerichts, Bilddatei in media/dishes/]
 // Später können diese Daten aus der Datenbank geladen werden.
 $laender = [
@@ -126,10 +129,8 @@ $flaggen = [
                             <circle cx="18" cy="20" r="1.5" />
                             <path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.1L22 7H6" />
                         </svg>
-                        <span class="cart-badge">0</span>
-                    </a>
-                    <a href="bestellformular.php" class="btn">Jetzt bestellen</a>
-                </div>
+                        <span class="cart-badge"><?= count($_SESSION['warenkorb'] ?? []) ?></span>
+                    </a>                </div>
             </nav>
         </header>
 
@@ -219,27 +220,37 @@ $flaggen = [
                     Preis: <span class="ph-text">[Platzhalter: Preis]</span>
                 </p>
 
-                <div class="dialog-actions">
-                    <!-- iii. Warenkorb (TODO: Gericht wirklich in den Warenkorb legen) -->
-                    <button type="button" class="btn" id="btn-cart">In den Warenkorb</button>
-                    <!-- iv. Modifikation -->
-                    <button type="button" class="btn btn-outline" id="btn-modify"
-                        aria-expanded="false" aria-controls="modify-panel">Anpassen</button>
-                </div>
+                <!-- Formular: schickt das Gericht an den Warenkorb -->
+                <form method="post" action="warenkorb.php" id="cart-form">
+                    <input type="hidden" name="aktion" value="hinzufuegen">
+                    <input type="hidden" name="gericht" id="form-gericht">
+                    <input type="hidden" name="land" id="form-land">
+                    <input type="hidden" name="bild" id="form-bild">
 
-                <!-- iv. Modifikation: erscheint beim Klick auf «Anpassen» -->
-                <div class="modify-panel" id="modify-panel" hidden>
-                    <label for="persons">Anzahl Personen</label>
-                    <select id="persons" name="persons">
-                        <option class="ph-text">[Platzhalter: 2 bis 10 Personen]</option>
-                    </select>
+                    <div class="dialog-actions">
+                        <!-- iii. Warenkorb -->
+                        <button type="submit" class="btn">In den Warenkorb</button>
+                        <!-- iv. Modifikation -->
+                        <button type="button" class="btn btn-outline" id="btn-modify"
+                            aria-expanded="false" aria-controls="modify-panel">Anpassen</button>
+                    </div>
 
-                    <span class="modify-label">Allergien / Unverträglichkeiten</span>
-                    <p class="ph-text">[Platzhalter: Auswahl der Allergien]</p>
+                    <!-- iv. Modifikation: erscheint beim Klick auf «Anpassen» -->
+                    <div class="modify-panel" id="modify-panel" hidden>
+                        <label for="persons">Anzahl Personen</label>
+                        <select id="persons" name="personen">
+                            <?php for ($i = 2; $i <= 10; $i++): ?>
+                                <option value="<?= $i ?>"><?= $i ?> Personen</option>
+                            <?php endfor; ?>
+                        </select>
 
-                    <label for="notes">Weitere Wünsche</label>
-                    <textarea id="notes" name="notes" rows="3" placeholder="[Platzhalter: z. B. ohne Koriander]"></textarea>
-                </div>
+                        <span class="modify-label">Allergien / Unverträglichkeiten</span>
+                        <p class="ph-text">[Platzhalter: Auswahl der Allergien]</p>
+
+                        <label for="notes">Weitere Wünsche</label>
+                        <textarea id="notes" name="wuensche" rows="3" placeholder="z. B. ohne Koriander"></textarea>
+                    </div>
+                </form>
             </div>
         </div>
     </dialog>
@@ -270,11 +281,18 @@ $flaggen = [
         // const dialogImg = document.getElementById("dialog-img");
         const modifyButton = document.getElementById("btn-modify");
         const modifyPanel = document.getElementById("modify-panel");
+        const cartForm = document.getElementById("cart-form");
 
         document.querySelectorAll(".dish").forEach((dish) => {
             dish.addEventListener("click", () => {
                 dialogTitle.textContent = dish.dataset.name;
                 dialogCountry.textContent = dish.dataset.country;
+
+                // Formular leeren und mit dem angeklickten Gericht füllen
+                cartForm.reset();
+                document.getElementById("form-gericht").value = dish.dataset.name;
+                document.getElementById("form-land").value = dish.dataset.country;
+                document.getElementById("form-bild").value = dish.dataset.img;
                 // dialogImg.src = dish.dataset.img;
                 // dialogImg.alt = dish.dataset.name;
 
