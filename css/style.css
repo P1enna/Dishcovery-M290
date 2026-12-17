@@ -199,7 +199,7 @@ button.btn {
   width: min(420px, 100%);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #ff0000;
+  background: #0050ff;
   color: #ffffff;
   font-weight: 600;
   text-align: center;
@@ -223,7 +223,7 @@ button.btn {
 .dish-placeholder {
   width: 100%;
   aspect-ratio: 1;
-  background: #ff0000;
+  background: #0050ff;
   color: #ffffff;
   font-weight: 600;
   font-size: 0.8rem;
@@ -236,7 +236,7 @@ button.btn {
 .dialog-img-placeholder {
   width: 100%;
   aspect-ratio: 1;
-  background: #ff0000;
+  background: #0050ff;
   color: #ffffff;
   font-weight: 600;
   display: flex;
@@ -457,7 +457,7 @@ button.btn {
 
 /* PLATZHALTER für fehlende Bilder: löschen, wenn alle Bilder da sind */
 .cart-img-placeholder {
-  background: #ff0000;
+  background: #0050ff;
   color: #ffffff;
   font-weight: 600;
   font-size: 0.75rem;
