@@ -62,6 +62,7 @@ $warenkorb = $_SESSION['warenkorb'];
                 <ul class="nav-links">
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="laender-uebersicht.php">Länder</a></li>
+                    <li><a href="tabellen.php">Tabellen</a></li>
                 </ul>
 
                 <div class="nav-actions">

@@ -463,6 +463,175 @@ button.btn {
   margin-bottom: 8px;
 }
 
+/* ---------- Verwaltung auf der Startseite ---------- */
+.admin {
+  margin-top: 80px;
+  padding-top: 48px;
+  border-top: 1px solid var(--grey-bg);
+}
+
+.admin h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  margin-bottom: 48px;
+  font-size: 0.85rem;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="number"],
+.admin-form textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 2px solid var(--grey-bg);
+  border-radius: 2px;
+  color: var(--text);
+  outline: none;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  border-color: var(--light-green);
+}
+
+.admin-form label {
+  margin-top: 8px;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.admin-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--grey-bg);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-delete {
+  background: #c0392b;
+}
+
+.btn-delete:hover {
+  background: #922b21;
+}
+
+/* ---------- Tabellen-Seite ---------- */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.table-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.table-select select {
+  font: inherit;
+  font-size: 0.9rem;
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 8px 12px;
+  min-width: 220px;
+  border: 2px solid var(--grey-bg);
+  color: var(--text);
+  background: var(--white);
+}
+
+.mode-switch {
+  display: flex;
+  border: 2px solid var(--light-green);
+}
+
+.mode-switch a {
+  padding: 8px 18px;
+  font-family: "Lora", serif;
+  font-size: 0.9rem;
+  color: var(--light-green);
+  text-decoration: none;
+}
+
+.mode-switch a.active {
+  background: var(--light-green);
+  color: var(--white);
+}
+
+.cell-input {
+  font: inherit;
+  font-size: 0.85rem;
+  width: 100%;
+  min-width: 120px;
+  padding: 6px 8px;
+  border: 1px solid #cfcfc6;
+  color: var(--text);
+  background: var(--white);
+}
+
+.cell-input:focus {
+  outline: none;
+  border-color: var(--light-green);
+}
+
+.cell-auto,
+.cell-null {
+  color: var(--grey-text);
+  font-size: 0.8rem;
+}
+
+.new-row td {
+  background: var(--grey-bg);
+}
+
 /* ---------- Pop-up ---------- */
 .dish-dialog {
   width: min(860px, calc(100% - 32px));

@@ -47,7 +47,7 @@ $laender = [
     'Vietnam'         => [['Pho Bo', 'Vietnam_Pho_Bo.jpg'], ['Sommerrollen mit Tofu', 'Vietnam_Sommerrollen_mit_Tofu.jpg']],
 ];
 
-// Ländercode pro Land für die Flagge: Bild in /media/flags/<code>.png
+// Ländercode pro Land für die Flagge: Bild in /media/Flaggen/<code>.png
 $flaggen = [
     'Ägypten' => 'eg',
     'Argentinien' => 'ar',
@@ -116,6 +116,7 @@ $flaggen = [
                 <ul class="nav-links">
                     <li><a href="../index.php">Home</a></li>
                     <li><a href="laender-uebersicht.php" class="active">Länder</a></li>
+                    <li><a href="tabellen.php">Tabellen</a></li>
                 </ul>
 
                 <div class="nav-actions">
@@ -149,7 +150,7 @@ $flaggen = [
                 <?php foreach ($laender as $land => $gerichte): ?>
                     <article class="country-card" data-country="<?= htmlspecialchars($land) ?>">
                         <h2 class="country-name">
-                            <img class="flag" src="/media/flags/<?= $flaggen[$land] ?>.png" alt="Flagge <?= htmlspecialchars($land) ?>">
+                            <img class="flag" src="/media/Flaggen/<?= $flaggen[$land] ?>.png" alt="Flagge <?= htmlspecialchars($land) ?>">
                             <?= htmlspecialchars($land) ?>
                         </h2>
                         <div class="dish-list">
