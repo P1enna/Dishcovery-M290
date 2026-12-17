@@ -514,6 +514,12 @@ button.btn {
   background: var(--white);
   color: var(--text);
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden; /* Pop-up ist statisch, kein Scrollen */
+}
+
+/* Seite im Hintergrund nicht scrollen, solange das Pop-up offen ist */
+body:has(.dish-dialog[open]) {
+  overflow: hidden;
 }
 
 .dish-dialog::backdrop {
@@ -541,6 +547,7 @@ button.btn {
   grid-template-columns: 1fr 1fr;
   gap: 32px;
   padding: 40px;
+  align-items: start; /* Bild bleibt oben stehen */
 }
 
 .dialog-img {
@@ -605,18 +612,30 @@ button.btn {
   margin-top: 24px;
 }
 
+/* Infos und Anpassen-Bereich liegen in derselben Zelle übereinander.
+   Die Zelle ist so hoch wie der grössere der beiden, darum ändert sich
+   die Grösse vom Pop-up beim Umschalten nicht. */
+.dialog-swap {
+  display: grid;
+}
+
+.dialog-swap > * {
+  grid-area: 1 / 1;
+}
+
+.dialog-swap > .is-hidden {
+  visibility: hidden;
+}
+
 .modify-panel {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 20px;
+  align-self: start;
+  margin-top: 16px;
   padding: 16px;
   background: var(--grey-bg);
   font-size: 0.85rem;
-}
-
-.modify-panel[hidden] {
-  display: none;
 }
 
 .modify-panel select,
@@ -630,6 +649,12 @@ button.btn {
 
 /* ---------- Kleine Bildschirme ---------- */
 @media (max-width: 800px) {
+  /* Auf dem Handy passt das Pop-up nicht immer ganz auf den Bildschirm:
+     hier darf es scrollen, damit die Buttons erreichbar bleiben */
+  .dish-dialog {
+    overflow-y: auto;
+  }
+
   .dialog-grid {
     grid-template-columns: 1fr;
     gap: 20px;

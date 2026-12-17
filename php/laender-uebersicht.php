@@ -193,33 +193,6 @@ $flaggen = [
                 <h2 class="dialog-title" id="dialog-title"></h2>
                 <span class="hero-line" aria-hidden="true"></span>
 
-                <!-- i. Informationen -->
-                <h3>Information</h3>
-                <p class="ph-text">[Platzhalter: Beschreibung des Gerichts]</p>
-
-                <!-- ii. Inhalte -->
-                <h3>Inhalt</h3>
-                <p class="ph-text">[Platzhalter: Zutaten / Inhalt der Box]</p>
-
-                <!-- ii. Allergien -->
-                <h3>Allergene</h3>
-                <ul class="tag-list">
-                    <li class="tag ph-text">[Platzhalter: Allergen]</li>
-                    <li class="tag ph-text">[Platzhalter: Allergen]</li>
-                </ul>
-
-                <!-- ii. weitere Kennzeichnungen -->
-                <h3>Kennzeichnung</h3>
-                <ul class="tag-list">
-                    <li class="tag ph-text">[Platzhalter: z. B. vegetarisch]</li>
-                    <li class="tag ph-text">[Platzhalter: z. B. scharf]</li>
-                </ul>
-
-                <p class="dialog-meta">
-                    Zubereitungszeit: <span class="ph-text">[Platzhalter: Zeit]</span><br>
-                    Preis: <span class="ph-text">[Platzhalter: Preis]</span>
-                </p>
-
                 <!-- Formular: schickt das Gericht an den Warenkorb -->
                 <form method="post" action="warenkorb.php" id="cart-form">
                     <input type="hidden" name="aktion" value="hinzufuegen">
@@ -227,28 +200,61 @@ $flaggen = [
                     <input type="hidden" name="land" id="form-land">
                     <input type="hidden" name="bild" id="form-bild">
 
+                    <!-- Infos und Anpassen-Bereich liegen übereinander am selben Platz,
+                         damit das Pop-up beim Umschalten gleich gross bleibt -->
+                    <div class="dialog-swap">
+                        <div class="dialog-details" id="dialog-details">
+                            <!-- i. Informationen -->
+                            <h3>Information</h3>
+                            <p class="ph-text">[Platzhalter: Beschreibung des Gerichts]</p>
+
+                            <!-- ii. Inhalte -->
+                            <h3>Inhalt</h3>
+                            <p class="ph-text">[Platzhalter: Zutaten / Inhalt der Box]</p>
+
+                            <!-- ii. Allergien -->
+                            <h3>Allergene</h3>
+                            <ul class="tag-list">
+                                <li class="tag ph-text">[Platzhalter: Allergen]</li>
+                                <li class="tag ph-text">[Platzhalter: Allergen]</li>
+                            </ul>
+
+                            <!-- ii. weitere Kennzeichnungen -->
+                            <h3>Kennzeichnung</h3>
+                            <ul class="tag-list">
+                                <li class="tag ph-text">[Platzhalter: z. B. vegetarisch]</li>
+                                <li class="tag ph-text">[Platzhalter: z. B. scharf]</li>
+                            </ul>
+
+                            <p class="dialog-meta">
+                                Zubereitungszeit: <span class="ph-text">[Platzhalter: Zeit]</span><br>
+                                Preis: <span class="ph-text">[Platzhalter: Preis]</span>
+                            </p>
+                        </div>
+
+                        <!-- iv. Modifikation: ersetzt die Infos beim Klick auf «Anpassen» -->
+                        <div class="modify-panel is-hidden" id="modify-panel">
+                            <label for="persons">Anzahl Personen</label>
+                            <select id="persons" name="personen">
+                                <?php for ($i = 2; $i <= 10; $i++): ?>
+                                    <option value="<?= $i ?>"><?= $i ?> Personen</option>
+                                <?php endfor; ?>
+                            </select>
+
+                            <span class="modify-label">Allergien / Unverträglichkeiten</span>
+                            <p class="ph-text">[Platzhalter: Auswahl der Allergien]</p>
+
+                            <label for="notes">Weitere Wünsche</label>
+                            <textarea id="notes" name="wuensche" rows="3" placeholder="z. B. ohne Koriander"></textarea>
+                        </div>
+                    </div>
+
                     <div class="dialog-actions">
                         <!-- iii. Warenkorb -->
                         <button type="submit" class="btn">In den Warenkorb</button>
                         <!-- iv. Modifikation -->
                         <button type="button" class="btn btn-outline" id="btn-modify"
                             aria-expanded="false" aria-controls="modify-panel">Anpassen</button>
-                    </div>
-
-                    <!-- iv. Modifikation: erscheint beim Klick auf «Anpassen» -->
-                    <div class="modify-panel" id="modify-panel" hidden>
-                        <label for="persons">Anzahl Personen</label>
-                        <select id="persons" name="personen">
-                            <?php for ($i = 2; $i <= 10; $i++): ?>
-                                <option value="<?= $i ?>"><?= $i ?> Personen</option>
-                            <?php endfor; ?>
-                        </select>
-
-                        <span class="modify-label">Allergien / Unverträglichkeiten</span>
-                        <p class="ph-text">[Platzhalter: Auswahl der Allergien]</p>
-
-                        <label for="notes">Weitere Wünsche</label>
-                        <textarea id="notes" name="wuensche" rows="3" placeholder="z. B. ohne Koriander"></textarea>
                     </div>
                 </form>
             </div>
@@ -281,7 +287,16 @@ $flaggen = [
         // const dialogImg = document.getElementById("dialog-img");
         const modifyButton = document.getElementById("btn-modify");
         const modifyPanel = document.getElementById("modify-panel");
+        const dialogDetails = document.getElementById("dialog-details");
         const cartForm = document.getElementById("cart-form");
+
+        // Wechselt zwischen Infos und Anpassen-Bereich (gleicher Platz, Pop-up bleibt gleich gross)
+        function showModifyPanel(open) {
+            modifyPanel.classList.toggle("is-hidden", !open);
+            dialogDetails.classList.toggle("is-hidden", open);
+            modifyButton.textContent = open ? "Zurück zu den Infos" : "Anpassen";
+            modifyButton.setAttribute("aria-expanded", String(open));
+        }
 
         document.querySelectorAll(".dish").forEach((dish) => {
             dish.addEventListener("click", () => {
@@ -296,9 +311,8 @@ $flaggen = [
                 // dialogImg.src = dish.dataset.img;
                 // dialogImg.alt = dish.dataset.name;
 
-                // Anpassen-Bereich bei jedem Öffnen wieder zuklappen
-                modifyPanel.hidden = true;
-                modifyButton.setAttribute("aria-expanded", "false");
+                // Bei jedem Öffnen wieder die Infos anzeigen
+                showModifyPanel(false);
 
                 dialog.showModal();
             });
@@ -312,11 +326,9 @@ $flaggen = [
             if (event.target === dialog) dialog.close();
         });
 
-        // Anpassen-Bereich ein- und ausklappen
+        // Anpassen-Bereich ein- und ausblenden
         modifyButton.addEventListener("click", () => {
-            const open = modifyPanel.hidden;
-            modifyPanel.hidden = !open;
-            modifyButton.setAttribute("aria-expanded", String(open));
+            showModifyPanel(modifyPanel.classList.contains("is-hidden"));
         });
     </script>
 
