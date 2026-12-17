@@ -1,18 +1,18 @@
 <?php
 // Upload-Seite für Gerichts- und Flaggenbilder.
 // Die Bilder landen auf dem Server, auf dem diese Seite läuft (z. B. Plesk):
-//   Gerichte -> uploads/dishes/
-//   Flaggen  -> uploads/flags/
-//   Logo     -> uploads/logo/   (Datei muss logo.png heissen)
+//   Gerichte -> media/dishes/
+//   Flaggen  -> media/flags/
+//   Logo     -> media/          (Datei muss logo.png heissen)
 // Der Dateiname bleibt gleich, damit die Seiten das Bild über den Namen finden.
 //
 // WICHTIG: Diesen Ordner (admin/) in Plesk mit Passwort schützen
 // oder die Datei nach dem Hochladen vom Server löschen.
 
 $zielOrdner = [
-    'dishes' => __DIR__ . '/../uploads/dishes/',
-    'flags'  => __DIR__ . '/../uploads/flags/',
-    'logo'   => __DIR__ . '/../uploads/logo/',
+    'dishes' => __DIR__ . '/../media/dishes/',
+    'flags'  => __DIR__ . '/../media/flags/',
+    'logo'   => __DIR__ . '/../media/',
 ];
 
 $erlaubt = ['jpg', 'jpeg', 'png', 'webp'];

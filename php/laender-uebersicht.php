@@ -2,7 +2,7 @@
 // Session für den Warenkorb (Anzahl im Warenkorb-Symbol)
 session_start();
 
-// Alle Länder mit ihren Gerichten: [Name des Gerichts, Bilddatei in uploads/dishes/]
+// Alle Länder mit ihren Gerichten: [Name des Gerichts, Bilddatei in /media/dishes/]
 // Später können diese Daten aus der Datenbank geladen werden.
 $laender = [
     'Ägypten'         => [['Koshari', 'Aegypten_Koshari.jpg'], ['Sayadeya', 'Aegypten_Sayadeya.jpg']],
@@ -47,7 +47,7 @@ $laender = [
     'Vietnam'         => [['Pho Bo', 'Vietnam_Pho_Bo.jpg'], ['Sommerrollen mit Tofu', 'Vietnam_Sommerrollen_mit_Tofu.jpg']],
 ];
 
-// Ländercode pro Land für die Flagge: Bild in uploads/flags/<code>.png
+// Ländercode pro Land für die Flagge: Bild in /media/flags/<code>.png
 $flaggen = [
     'Ägypten' => 'eg',
     'Argentinien' => 'ar',
@@ -110,7 +110,7 @@ $flaggen = [
         <header class="site-header">
             <nav class="navbar" aria-label="Hauptnavigation">
                 <a href="../index.php" class="logo">
-                    <img src="../uploads/logo/logo.png" alt="DISHCOVERY: cook your way around the world">
+                    <img src="/media/logo.png" alt="DISHCOVERY: cook your way around the world">
                 </a>
 
                 <ul class="nav-links">
@@ -128,7 +128,8 @@ $flaggen = [
                             <path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.1h8.9a1.5 1.5 0 0 0 1.5-1.1L22 7H6" />
                         </svg>
                         <span class="cart-badge"><?= count($_SESSION['warenkorb'] ?? []) ?></span>
-                    </a>                </div>
+                    </a>
+                </div>
             </nav>
         </header>
 
@@ -148,7 +149,7 @@ $flaggen = [
                 <?php foreach ($laender as $land => $gerichte): ?>
                     <article class="country-card" data-country="<?= htmlspecialchars($land) ?>">
                         <h2 class="country-name">
-                            <img class="flag" src="../uploads/flags/<?= $flaggen[$land] ?>.png" alt="Flagge <?= htmlspecialchars($land) ?>">
+                            <img class="flag" src="/media/flags/<?= $flaggen[$land] ?>.png" alt="Flagge <?= htmlspecialchars($land) ?>">
                             <?= htmlspecialchars($land) ?>
                         </h2>
                         <div class="dish-list">
@@ -156,8 +157,8 @@ $flaggen = [
                                 <button type="button" class="dish"
                                     data-name="<?= htmlspecialchars($gericht) ?>"
                                     data-country="<?= htmlspecialchars($land) ?>"
-                                    data-img="../uploads/dishes/<?= htmlspecialchars($bild) ?>">
-                                    <img src="../uploads/dishes/<?= htmlspecialchars($bild) ?>" alt="" loading="lazy">
+                                    data-img="/media/dishes/<?= htmlspecialchars($bild) ?>">
+                                    <img src="/media/dishes/<?= htmlspecialchars($bild) ?>" alt="" loading="lazy">
                                     <span class="dish-name"><?= htmlspecialchars($gericht) ?></span>
                                 </button>
                             <?php endforeach; ?>

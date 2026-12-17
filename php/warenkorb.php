@@ -56,7 +56,7 @@ $warenkorb = $_SESSION['warenkorb'];
         <header class="site-header">
             <nav class="navbar" aria-label="Hauptnavigation">
                 <a href="../index.php" class="logo">
-                    <img src="../uploads/logo/logo.png" alt="DISHCOVERY: cook your way around the world">
+                    <img src="/media/logo.png" alt="DISHCOVERY: cook your way around the world">
                 </a>
 
                 <ul class="nav-links">
@@ -94,7 +94,7 @@ $warenkorb = $_SESSION['warenkorb'];
                 <ul class="cart-list">
                     <?php foreach ($warenkorb as $i => $artikel): ?>
                         <li class="cart-item">
-                            <img class="cart-img" src="../uploads/dishes/<?= htmlspecialchars($artikel['bild']) ?>" alt="">
+                            <img class="cart-img" src="/media/dishes/<?= htmlspecialchars($artikel['bild']) ?>" alt="">
 
                             <div class="cart-info">
                                 <span class="dialog-country"><?= htmlspecialchars($artikel['land']) ?></span>
