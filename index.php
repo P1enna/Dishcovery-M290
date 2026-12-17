@@ -21,9 +21,7 @@ session_start();
         <header class="site-header">
             <nav class="navbar" aria-label="Hauptnavigation">
                 <a href="index.php" class="logo">
-                    <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
-                    <span class="logo-placeholder">LOGO</span>
-                    <!-- <img src="media/logo.png" alt="DISHCOVERY: cook your way around the world"> -->
+                    <img src="media/logo.png" alt="DISHCOVERY: cook your way around the world">
                 </a>
 
                 <ul class="nav-links">
@@ -58,9 +56,7 @@ session_start();
                 </div>
 
                 <div class="hero-image">
-                    <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
-                    <div class="img-placeholder">BILD FEHLT<br>media/hero.jpg</div>
-                    <!-- <img src="media/hero.jpg" alt="Teller mit Pad Thai mit Crevetten"> -->
+                    <img src="uploads/dishes/Thailand_Pad_Thaio_mit_Creveten.jpg" alt="Teller mit Pad Thai mit Crevetten">
                     <div class="hero-card">
                         <span class="hero-card-label">Gericht der Woche</span>
                         <strong>Pad Thai mit Crevetten</strong>

@@ -21,9 +21,7 @@ session_start();
         <header class="site-header">
             <nav class="navbar" aria-label="Hauptnavigation">
                 <a href="../index.php" class="logo">
-                    <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
-                    <span class="logo-placeholder">LOGO</span>
-                    <!-- <img src="../media/logo.png" alt="DISHCOVERY: cook your way around the world"> -->
+                    <img src="../media/logo.png" alt="DISHCOVERY: cook your way around the world">
                 </a>
 
                 <ul class="nav-links">

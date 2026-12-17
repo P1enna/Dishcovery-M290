@@ -2,7 +2,7 @@
 // Session für den Warenkorb (Anzahl im Warenkorb-Symbol)
 session_start();
 
-// Alle Länder mit ihren Gerichten: [Name des Gerichts, Bilddatei in media/dishes/]
+// Alle Länder mit ihren Gerichten: [Name des Gerichts, Bilddatei in uploads/dishes/]
 // Später können diese Daten aus der Datenbank geladen werden.
 $laender = [
     'Ägypten'         => [['Koshari', 'Aegypten_Koshari.jpg'], ['Sayadeya', 'Aegypten_Sayadeya.jpg']],
@@ -47,7 +47,7 @@ $laender = [
     'Vietnam'         => [['Pho Bo', 'Vietnam_Pho_Bo.jpg'], ['Sommerrollen mit Tofu', 'Vietnam_Sommerrollen_mit_Tofu.jpg']],
 ];
 
-// Ländercode pro Land für die Flagge: Bild in media/flags/<code>.png
+// Ländercode pro Land für die Flagge: Bild in uploads/flags/<code>.png
 $flaggen = [
     'Ägypten' => 'eg',
     'Argentinien' => 'ar',
@@ -110,9 +110,7 @@ $flaggen = [
         <header class="site-header">
             <nav class="navbar" aria-label="Hauptnavigation">
                 <a href="../index.php" class="logo">
-                    <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
-                    <span class="logo-placeholder">LOGO</span>
-                    <!-- <img src="../media/logo.png" alt="DISHCOVERY: cook your way around the world"> -->
+                    <img src="../media/logo.png" alt="DISHCOVERY: cook your way around the world">
                 </a>
 
                 <ul class="nav-links">
@@ -150,9 +148,7 @@ $flaggen = [
                 <?php foreach ($laender as $land => $gerichte): ?>
                     <article class="country-card" data-country="<?= htmlspecialchars($land) ?>">
                         <h2 class="country-name">
-                            <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
-                            <span class="flag-placeholder">FLAGGE</span>
-                            <!-- <img class="flag" src="../media/flags/<?= $flaggen[$land] ?>.png" alt="Flagge <?= htmlspecialchars($land) ?>"> -->
+                            <img class="flag" src="../uploads/flags/<?= $flaggen[$land] ?>.png" alt="Flagge <?= htmlspecialchars($land) ?>">
                             <?= htmlspecialchars($land) ?>
                         </h2>
                         <div class="dish-list">
@@ -160,10 +156,8 @@ $flaggen = [
                                 <button type="button" class="dish"
                                     data-name="<?= htmlspecialchars($gericht) ?>"
                                     data-country="<?= htmlspecialchars($land) ?>"
-                                    data-img="../media/dishes/<?= htmlspecialchars($bild) ?>">
-                                    <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren -->
-                                    <span class="dish-placeholder">BILD</span>
-                                    <!-- <img src="../media/dishes/<?= htmlspecialchars($bild) ?>" alt="" loading="lazy"> -->
+                                    data-img="../uploads/dishes/<?= htmlspecialchars($bild) ?>">
+                                    <img src="../uploads/dishes/<?= htmlspecialchars($bild) ?>" alt="" loading="lazy">
                                     <span class="dish-name"><?= htmlspecialchars($gericht) ?></span>
                                 </button>
                             <?php endforeach; ?>
@@ -184,9 +178,7 @@ $flaggen = [
 
         <div class="dialog-grid">
             <!-- i. Bild vom Gericht -->
-            <!-- PLATZHALTER: rote Fläche löschen und den Kommentar darunter wieder aktivieren (auch im Script unten) -->
-            <span class="dialog-img-placeholder">BILD</span>
-            <!-- <img class="dialog-img" id="dialog-img" src="" alt=""> -->
+            <img class="dialog-img" id="dialog-img" src="" alt="">
 
             <div class="dialog-info">
                 <span class="dialog-country" id="dialog-country"></span>
@@ -284,7 +276,7 @@ $flaggen = [
         const dialog = document.getElementById("dish-dialog");
         const dialogTitle = document.getElementById("dialog-title");
         const dialogCountry = document.getElementById("dialog-country");
-        // const dialogImg = document.getElementById("dialog-img");
+        const dialogImg = document.getElementById("dialog-img");
         const modifyButton = document.getElementById("btn-modify");
         const modifyPanel = document.getElementById("modify-panel");
         const dialogDetails = document.getElementById("dialog-details");
@@ -308,8 +300,8 @@ $flaggen = [
                 document.getElementById("form-gericht").value = dish.dataset.name;
                 document.getElementById("form-land").value = dish.dataset.country;
                 document.getElementById("form-bild").value = dish.dataset.img;
-                // dialogImg.src = dish.dataset.img;
-                // dialogImg.alt = dish.dataset.name;
+                dialogImg.src = dish.dataset.img;
+                dialogImg.alt = dish.dataset.name;
 
                 // Bei jedem Öffnen wieder die Infos anzeigen
                 showModifyPanel(false);

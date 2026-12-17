@@ -194,80 +194,10 @@ button.btn {
   box-shadow: 0 25px 50px rgba(54, 65, 31, 0.25);
 }
 
-/* PLATZHALTER für fehlende Bilder: löschen, wenn alle Bilder da sind */
-.img-placeholder {
-  width: min(420px, 100%);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #0050ff;
-  color: #ffffff;
-  font-weight: 600;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.logo-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 160px;
-  height: 36px;
-  background: #0050ff;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.8rem;
-}
-
-.dish-placeholder {
-  width: 100%;
-  aspect-ratio: 1;
-  background: #0050ff;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.dialog-img-placeholder {
-  width: 100%;
-  aspect-ratio: 1;
-  background: #0050ff;
-  color: #ffffff;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* PLATZHALTER für fehlende Texte: löschen, wenn alle Texte da sind */
 .ph-text {
   color: #0050ff;
   font-style: italic;
-}
-
-.flag-placeholder {
-  flex-shrink: 0;
-  width: 36px;
-  height: 24px;
-  background: #0050ff;
-  color: #ffffff;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 0.45rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.dish:hover .dish-placeholder,
-.dish:focus-visible .dish-placeholder {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(54, 65, 31, 0.25);
 }
 
 .hero-card {
@@ -363,6 +293,7 @@ button.btn {
 }
 
 .flag {
+  flex-shrink: 0;
   width: 36px;
   height: 24px;
   object-fit: cover;
@@ -447,23 +378,11 @@ button.btn {
   border-bottom: 1px solid var(--grey-bg);
 }
 
-.cart-img,
-.cart-img-placeholder {
+.cart-img {
   flex-shrink: 0;
   width: 80px;
   height: 80px;
   object-fit: cover;
-}
-
-/* PLATZHALTER für fehlende Bilder: löschen, wenn alle Bilder da sind */
-.cart-img-placeholder {
-  background: #0050ff;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .cart-info {
@@ -502,6 +421,46 @@ button.btn {
 .cart-total {
   font-weight: 600;
   margin-bottom: 24px;
+}
+
+/* ---------- Bilder hochladen (admin) ---------- */
+.upload-info {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.upload-messages {
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.upload-ok {
+  color: var(--light-green);
+}
+
+.upload-fehler {
+  color: #c0392b;
+}
+
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 0.9rem;
+}
+
+.upload-form fieldset {
+  border: none;
+  display: flex;
+  gap: 20px;
+}
+
+.upload-form legend {
+  margin-bottom: 8px;
 }
 
 /* ---------- Pop-up ---------- */
