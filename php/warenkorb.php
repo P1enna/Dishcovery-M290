@@ -56,7 +56,7 @@ $warenkorb = $_SESSION['warenkorb'];
         <header class="site-header">
             <nav class="navbar" aria-label="Hauptnavigation">
                 <a href="../index.php" class="logo">
-                    <img src="../media/logo.png" alt="DISHCOVERY: cook your way around the world">
+                    <img src="../uploads/logo/logo.png" alt="DISHCOVERY: cook your way around the world">
                 </a>
 
                 <ul class="nav-links">

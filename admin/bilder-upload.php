@@ -3,6 +3,7 @@
 // Die Bilder landen auf dem Server, auf dem diese Seite läuft (z. B. Plesk):
 //   Gerichte -> uploads/dishes/
 //   Flaggen  -> uploads/flags/
+//   Logo     -> uploads/logo/   (Datei muss logo.png heissen)
 // Der Dateiname bleibt gleich, damit die Seiten das Bild über den Namen finden.
 //
 // WICHTIG: Diesen Ordner (admin/) in Plesk mit Passwort schützen
@@ -11,6 +12,7 @@
 $zielOrdner = [
     'dishes' => __DIR__ . '/../uploads/dishes/',
     'flags'  => __DIR__ . '/../uploads/flags/',
+    'logo'   => __DIR__ . '/../uploads/logo/',
 ];
 
 $erlaubt = ['jpg', 'jpeg', 'png', 'webp'];
@@ -20,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $typ = $_POST['typ'] ?? '';
 
     if (!isset($zielOrdner[$typ])) {
-        $meldungen[] = ['fehler', 'Bitte «Gerichte» oder «Flaggen» auswählen.'];
+        $meldungen[] = ['fehler', 'Bitte «Gerichte», «Flaggen» oder «Logo» auswählen.'];
     } elseif (empty($_FILES['files']['name'][0])) {
         $meldungen[] = ['fehler', 'Keine Datei ausgewählt.'];
     } else {
@@ -96,7 +98,9 @@ foreach ($zielOrdner as $typ => $ordner) {
             <span class="hero-line" aria-hidden="true"></span>
 
             <p class="upload-info">
-                Auf dem Server: <?= $anzahl['dishes'] ?> Gerichtsbilder, <?= $anzahl['flags'] ?> Flaggen.<br>
+                Auf dem Server: <?= $anzahl['dishes'] ?> Gerichtsbilder, <?= $anzahl['flags'] ?> Flaggen,
+                Logo <?= $anzahl['logo'] > 0 ? 'vorhanden' : 'fehlt' ?>.<br>
+                Das Logo muss <strong>logo.png</strong> heissen.<br>
                 Erlaubt: <?= implode(', ', $erlaubt) ?>. Mehrere Dateien auf einmal möglich.
             </p>
 
@@ -113,6 +117,7 @@ foreach ($zielOrdner as $typ => $ordner) {
                     <legend>Art der Bilder</legend>
                     <label><input type="radio" name="typ" value="dishes" checked> Gerichte</label>
                     <label><input type="radio" name="typ" value="flags"> Flaggen</label>
+                    <label><input type="radio" name="typ" value="logo"> Logo</label>
                 </fieldset>
 
                 <input type="file" name="files[]" multiple required accept=".jpg,.jpeg,.png,.webp">
