@@ -72,7 +72,8 @@ if (!file_exists(__DIR__ . '/config.php')) {
             ]
         );
     } catch (PDOException $ex) {
-        $fehler = 'Keine Verbindung zur Datenbank. Bitte Zugangsdaten in php/config.php prüfen.';
+        // Genaue Fehlermeldung anzeigen (hilft beim Einrichten, später wieder entfernen)
+        $fehler = 'Keine Verbindung zur Datenbank. Bitte Zugangsdaten in php/config.php prüfen. Fehler: ' . $ex->getMessage();
     }
 }
 
