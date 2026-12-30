@@ -119,7 +119,7 @@ $warenkorb = $_SESSION['warenkorb'];
                 <p class="cart-total">Total: <span class="ph-text">[Platzhalter: Total]</span></p>
 
                 <!-- Weiter zur Bestätigung -->
-                <form method="post" action="bestätigungsseite.php">
+                <form method="post" action="bestaetigungsseite.php">
                     <input type="hidden" name="aktion" value="bestellen">
                     <button type="submit" class="btn">Jetzt bestellen</button>
                 </form>
